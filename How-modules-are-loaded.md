@@ -1,16 +1,16 @@
-One of the key features provided by the [ml-java library](https://marklogic.unfuddle.com/a#/repositories/205/browse "") is the ability to scan through a directory for REST API modules and load them via the correct Client REST API endpoint. This library currently supports loading the following kinds of modules:
+One of the key features provided by the ml-java library is the ability to scan through a directory for REST API modules and load them via the correct Client REST API endpoint. This library currently supports loading the following kinds of modules:
 
 1. Resource extensions
 1. Assets - e.g. library modules
 1. Search options
-1. And once there's a need for it, transforms as well (ML7 supports this, I just haven't had a need for it yet)
+1. Transforms
 
 The main class for this feature is RestApiConfigurer. This class requires a ML Java API DatabaseClient to allow it to connect to a REST API server. It then has a "configure" method that takes a File, which should be a directory reference. The class then looks for certain subdirectories in this directory. These subdirectories mirror that of the [ML8 samplestack architecture](https://github.com/marklogic/marklogic-samplestack/tree/develop/database ""). ML8 samplestack supports some features that are not present in ML7. Consequently, these are the directories that RestApiConfigurer will look for:
 
 1. /ext - Assets are stored here. The path of an asset relative to the parent directory of /ext will match the directory that the module is loaded into.
 1. /options - Search options are stored here. The name of the file (minus the extension) is used to name the search options loaded into ML.
 1. /services - Resource extensions are stored here. The name of the file (minus the extension) is used to name the resource extension. 
-
+1. /transforms
 
 Only loading modules that need loading
 ------------------
