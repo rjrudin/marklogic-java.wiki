@@ -14,6 +14,7 @@ For example, if you wish to provide a custom rewriter, a typical deploy task wou
 1. Use this task to update the HTTP server package (note that the rewriter must be in the modules database before you do this; otherwise, the REST API will throw an error).
 
 The Gradle script for this process would look like this:
+
     task deploy (type: com.marklogic.gradle.task.manage.InstallAppTask) {
       doLast {
         tasks.installRewriter.execute()
