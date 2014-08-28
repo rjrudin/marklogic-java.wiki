@@ -1,9 +1,9 @@
 What is Gradle?
 ===============
 
-Gradle is a standard build tool that is used for building and deploying OBP software. The full user guide for Gradle is available at http://www.gradle.org/docs/current/userguide/userguide.html. This notebook is focused on detailing the MarkLogic and OBP Gradle tasks that you'll most frequently use.  
+Gradle is a standard build tool that is used for building and deploying primarily Java applications, but it can be used for any codebase. The full user guide for Gradle is available at http://www.gradle.org/docs/current/userguide/userguide.html. 
 
-The author assumes a general understanding of the following topics.
+This Wiki assumes a general understanding of the following topics.
 
 - [General Understanding of Gradle](http://www.gradle.org/docs/current/userguide/tutorial_using_tasks.html "")
 - Understands the MarkLogic Package API
@@ -11,7 +11,7 @@ The author assumes a general understanding of the following topics.
 
 ml-gradle
 =========
-MarkLogic's integration with Gradle is provided via the [ml-gradle plugin]  (https://marklogic.unfuddle.com/a#/projects/1164/repositories/205/browse ""). This[ gradle plugin ](http://www.gradle.org/plugins "") provides an automated way to make HTTP calls to the MarkLogic REST API services, particularly the [packaging API](http://docs.marklogic.com/REST/packaging ""). If you are unfamiliar with these set of MarkLogic REST interfaces then refer to the MarkLogic documentation.
+MarkLogic's integration with Gradle is provided via the ml-gradle plugin. This [gradle plugin ](http://www.gradle.org/plugins "") provides an automated way to make HTTP calls to the MarkLogic REST API services, particularly the [packaging API](http://docs.marklogic.com/REST/packaging ""). If you are unfamiliar with these set of MarkLogic REST interfaces, then refer to the MarkLogic documentation.
 
 Using ml-gradle
 ---------------
@@ -20,12 +20,12 @@ The ml-gradle plugin is included in a Gradle build file - build.gradle - via the
     buildscript {
       repositories {
         mavenCentral()
-        maven {url "https://developer.marklogic.com/maven2/"}
-        maven {url "http://obp-ci.demo.marklogic.com:8081/nexus/content/repositories/snapshots"}
+        maven {url "http://developer.marklogic.com/maven2/"}
+        maven {url "http://rjrudin.github.io/marklogic-java/releases"}
       }
       
       dependencies {
-        classpath group:"com.marklogic", name:"ml-gradle", version:"0.1.+"
+        classpath "com.marklogic:ml-gradle:0.3"
       }
     }
     
@@ -42,26 +42,18 @@ Applying the ml-gradle plugin results in the following occuring:
 The ManageConfig and AppConfig objects can be configured via a Gradle ext block as shown below:
 
     ext {
-      mlEnv = "${properties["ml.env"]}"
-      mlHost = "${properties["ml." + mlEnv + ".host"]}"
-      mlManageUsername = "${properties["ml." + mlEnv + ".manage.username"]}"
-      mlManagePassword = "${properties["ml." + mlEnv + ".manage.password"]}"
-    
+      mlUsername = "admin"
+      mlPassword = "admin"
+
       mlAppConfig {
-        name = "obp"
-        host = mlHost
-        username = mlManageUsername
-        password = mlManagePassword
+        name = "changeme"
+        host = "localhost"
         restPort = 8210
         xdbcPort = 8211
       }
     
       mlManageConfig {
-        host = mlHost
-        username = mlManageUsername
-        password = mlManagePassword
+        host = "localhost"
         httpServerFilePath = "build/merged-http-server.xml"
       }
-    
-      mlBootstrapXccUrl = "xcc://${mlManageConfig.username}:${mlManageConfig.password}@${mlHost}:${mlAppConfig.xdbcPort}"
     }
