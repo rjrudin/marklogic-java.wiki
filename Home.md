@@ -1,1 +1,1 @@
-Welcome to the marklogic-java wiki!
+This will eventually have links for each of the 3 modules in marklogic-java. For now, start with the ml-gradle overview page to learn about ml-gradle. And for more info about each of the tasks, check out each of the Wiki pages that starts with "ml". 
