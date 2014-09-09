@@ -8,7 +8,11 @@ Such tests are usually called "integration" tests instead of "unit" tests. A uni
 
 ml-junit makes heavy use of [Spring's support for JUnit tests](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#testcontext-framework). You don't need to use Spring - you can write a test that extends BaseTestHelper instead of AbstractSpringTest - but I recommend at least considering Spring's support for JUnit, as it provides a lot of useful features. 
 
-TODO Need some instructions on how to get started, but for now, here are notes on the test hierarchy:
+TODO The test hierarchy is described below, need to address the following topics:
+
+1. How to write your first test using ml-junit
+1. How to use Fragment, including extending it, to make XPath-based assertions
+1. Show how modules are automatically loaded via the @Configurers annotation 
 
 To use ml-junit, you'll usually extend AbstractSpringTest, which has a fairly deep class hierarchy. Each level of that hierarchy provides a set of features, as described below:
 
