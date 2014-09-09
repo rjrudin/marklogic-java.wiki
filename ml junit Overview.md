@@ -1,3 +1,5 @@
+## What is ml-junit used for?
+
 The ml-junit module is designed to simplify writing JUnit 4+ tests that run against a MarkLogic instance. A typical test that uses ml-junit classes follows this pattern:
 
 1. Load some documents into the test database
@@ -14,9 +16,11 @@ TODO The test hierarchy is described below, need to address the following topics
 1. How to use Fragment, including extending it, to make XPath-based assertions
 1. Show how modules are automatically loaded via the @Configurers annotation 
 
+## Understanding the test hierarchy
+
 To use ml-junit, you'll usually extend AbstractSpringTest, which has a fairly deep class hierarchy. Each level of that hierarchy provides a set of features, as described below:
 
-XmlHelper
+### XmlHelper
 
 1. Extends JUnit's Assert class, thus making all of the commonly used assert* methods available
 1. Provides methods for parsing XML into a Fragment object, which uses JDOM2 to provide a bunch of assertion methods using XPath
@@ -24,19 +28,19 @@ XmlHelper
 1. Provides some methods for using XMLUnit to assert on XML fragments being equal or similar
 1. Provides some methods for common tasks such as loading test files from the classpath
 
-BaseTestHelper (extends XmlHelper)
+### BaseTestHelper (extends XmlHelper)
 
-1. Provides access to a DatabaseClient, which is the main interface in the ML Java API for talking to a REST API server. Note that you don't need to use a DatabaseClient - you can always use something like RestAssured or Spring's RestTemplate instead for making HTTP requests to MarkLogic. 
+1. Provides access to a DatabaseClient, which is the main interface in the ML Java API for talking to a REST API server. Note that you don't need to use a DatabaseClient - you can always use something like [RestAssured](https://code.google.com/p/rest-assured/) or Spring's RestTemplate instead for making HTTP requests to MarkLogic. 
 1. Provides an instance of XccTemplate, which provides an easy way of talking to an XDBC server
 1. Provides a method for instantiating TestHelper implementations, which typically need a DatabaseClient and an XccTemplate
 
-AbstractSpringTest (extends BaseTestHelper)
+### AbstractSpringTest (extends BaseTestHelper)
 
 1. Tells JUnit to use Spring's JUnit class runner, which will use other annotations on the class to determine how to build a Spring container (very briefly - a Spring container handles instantiating objects and wiring together any dependencies between those objects)
 1. Obtains a DatabaseClientProvider from the Spring container so that it provide a DatabaseClient to TestHelper implementations
 1. Assumes that all documents in the database should be deleted before a test is run - this method can be overridden to change this behavior
 
-Abstract(ProjectName)Test (extends AbstractSpringTest) - e.g. AbstractSampleAppTest. This lists the things that this kind of class will typically provide:
+### Abstract(ProjectName)Test (extends AbstractSpringTest)
 
 1. Uses @ContextConfiguration to tell Spring which classes define the objects to be loaded into the Spring container
 1. Uses ConfigurerTestExecutionListener to process the @Configurers annotation. **This tells the test framework what directories to look at for loading new/modified XQuery modules ** (this is one of the most important things that the test framework does for you). 
