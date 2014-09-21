@@ -1,0 +1,9 @@
+Invokes the ClearModulesTask for clearing out all or most of the modules in a modules database. Useful for when you need to do a fresh load of modules because some of the ones in the modules database may have been deleted from your project. 
+
+It's typical to follow this up with a "clean" (to delete the properties file that keeps track of when modules were last loaded) and then a "mlConfigureApp" - e.g. "gradle mlClearModules clean mlConfigureApp". 
+
+You can specify an array of module paths to exclude from deletion - e.g.:
+
+`mlClearModules.excludes = ['/first/path/module.xqy', '/second/path/module.xqy']`
+
+If you configure the "excludes" property, then every module in the modules database except for those in the array will be deleted. 
