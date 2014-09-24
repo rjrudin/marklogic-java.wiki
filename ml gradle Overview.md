@@ -25,7 +25,7 @@ The ml-gradle plugin is included in a Gradle build file - build.gradle - via the
       }
       
       dependencies {
-        classpath "com.marklogic:ml-gradle:0.3"
+        classpath "com.marklogic:ml-gradle:0.6"
       }
     }
     
@@ -44,16 +44,12 @@ The ManageConfig and AppConfig objects can be configured via a Gradle ext block 
     ext {
       mlUsername = "admin"
       mlPassword = "admin"
-
-      mlAppConfig {
-        name = "changeme"
-        host = "localhost"
-        restPort = 8210
-        xdbcPort = 8211
-      }
+      mlHost = "localhost"
+      mlAppName = "changeme"
+      mlRestPort = 8210
+      mlXdbcPort = 8211
     
       mlManageConfig {
-        host = "localhost"
         httpServerFilePath = "build/merged-http-server.xml"
       }
     }
