@@ -1,0 +1,1 @@
+This task simply combines mlClearModules and mlConfigureApp together. This is useful to invoke when you want to ensure you have a clean modules database with only the modules loaded by mlConfigureApp. 
