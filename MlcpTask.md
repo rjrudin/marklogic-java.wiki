@@ -4,23 +4,23 @@ MlcpTask also provides task properties for a subset of mlcp's command-line argum
 
 One thing to note with using mlcp - as of the 1.2-3 version of mlcp-Hadoop2, mlcp requires version 1.4.01 of xml-apis, but its dependency on commons-modeler forces version 2.0.2 of xml-apis to be used instead. This breaks mlcp. To fix this, you have be a little creative in how you express a dependency on mlcp. Here's how I handle it, via an "mlcp" configuration:
 
-dependencies {
-  // Gotta make commons-modeler non-transitive so it doesn't import xml-apis 2.0.2, which breaks mlcp
-  mlcp('com.marklogic:mlcp-Hadoop2:1.2-3') {
-    exclude module:"commons-modeler"
-  }
-  mlcp('commons-modeler:commons-modeler:2.0') {
-    transitive = false`
-  }
-}
+    dependencies {
+      // Gotta make commons-modeler non-transitive so it doesn't import xml-apis 2.0.2, which breaks mlcp
+      mlcp('com.marklogic:mlcp-Hadoop2:1.2-3') {
+        exclude module:"commons-modeler"
+      }
+      mlcp('commons-modeler:commons-modeler:2.0') {
+        transitive = false`
+      }
+    }
 
-task sample(type: com.marklogic.gradle.task.MlcpTask) {
-  classpath = configurations.mlcp
-  command = "IMPORT"
-  input_file_path = "my-input-file.txt"
-  input_file_type = "delimited_text"
-  output_collections = "my-collection"
-  etc...
-}
+    task sample(type: com.marklogic.gradle.task.MlcpTask) {
+      classpath = configurations.mlcp
+      command = "IMPORT"
+      input_file_path = "my-input-file.txt"
+      input_file_type = "delimited_text"
+      output_collections = "my-collection"
+      etc...
+    }
 
 
