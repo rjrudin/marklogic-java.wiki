@@ -1,7 +1,7 @@
 The mlDeploy task combines several tasks together to perform a typical deployment process. Those tasks are:
 
-* mlDeleteLastConfigured - gets rid of the properties file that keeps track of when modules were last loaded
-* mlInstallApp - installs the application
+* mlDeleteModuleTimestampsFile - gets rid of the properties file that keeps track of when modules were last loaded
+* mlInstallPackages - installs the application packages
 * mlLoadModules - loads all of the modules
 
 It is common for a project to add a doLast block to this task to perform additional processing after the application has been installed. 
