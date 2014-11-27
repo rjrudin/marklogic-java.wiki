@@ -2,12 +2,12 @@ ml-gradle provides several tasks in the com.marklogic.gradle.task.security packa
 
 For example, you can create a user:
 
-`task createUser(type: com.marklogic.gradle.task.security.CreateUserTask) {`
-  `username = "sample-user"`
-  `userDescription = "This is a sample user"`
-  `password = "password"`
-  `roleNames = ["rest-admin", "rest-writer"]`
-`}`
+    `task createUser(type: com.marklogic.gradle.task.security.CreateUserTask) {`
+      `username = "sample-user"`
+      `userDescription = "This is a sample user"`
+      `password = "password"`
+      `roleNames = ["rest-admin", "rest-writer"]`
+    `}`
 
 And you can create a role:
 
