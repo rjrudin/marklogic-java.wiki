@@ -18,3 +18,5 @@ And you can create a role:
     }
 
 Note that both of these tasks must prefix their "description" property with "user" and "role" so as to avoid conflicting with the built-in "description" property on a Gradle task. 
+
+Each of these tasks supports additional task properties for customizing users and roles - see [the source code](https://github.com/rjrudin/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for more information. 
