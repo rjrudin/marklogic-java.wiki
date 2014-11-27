@@ -1,4 +1,4 @@
-ml-gradle provides several tasks in the com.marklogic.gradle.task.security packaging for managing security resources - users, roles, and amps. No support exists yet for creating many of these via, for example, a single XML file; that support is planned for the future. Instead, these tasks are used by declaring new tasks in your build file that have a type of one of these tasks.
+ml-gradle provides [several tasks](https://github.com/rjrudin/marklogic-java/tree/master/ml-gradle/src/main/groovy/com/marklogic/gradle/task/security) for managing security resources - users, roles, and amps. No support exists yet for creating many of these via, for example, a single XML file; that support is planned for the future. Instead, these tasks are used by declaring new tasks in your build file that have a type of one of these tasks.
 
 For example, you can create a user:
 
