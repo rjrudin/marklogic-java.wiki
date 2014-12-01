@@ -1,4 +1,4 @@
-Use this to delete all documents in your content database, or alternatively just a collection of documents.
+Call "gradle mlClearContentDatabase" (or usually "gradle mlclearcon") to delete all documents in your content database, or alternatively just a collection of documents.
 
 To delete all documents, include the flag -PdeleteAll=true. 
 
