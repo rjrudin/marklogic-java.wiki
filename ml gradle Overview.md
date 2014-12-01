@@ -21,7 +21,7 @@ ml-gradle is a good fit for you and your team if:
 1. You're already using Gradle, or you're using Ant or Maven and are interested in shifting to Gradle (there are many comparisons of these tools on the Internet; I'll just say I recommend making this shift)
 1. You're a Java development team that can utilize a lot of the Java-focused features of Gradle
 
-Really, from a high level, if you're using MarkLogic and Java, then ml-gradle is probably a good fit for you. And if you're not using one of those, then ml-gradle is probably not a good fit for you - I recommend instead starting with the [Roxy deployer](https://github.com/marklogic/roxy) for managing how you configure MarkLogic and deploy applications to it. 
+Essentially, if you're using MarkLogic and Java, then ml-gradle is probably a good fit for you. And if you're not using Java, then ml-gradle is most likely not a good fit for you - I recommend instead using the [Roxy deployer](https://github.com/marklogic/roxy) for managing how you configure MarkLogic and deploy applications to it. You can still use ml-gradle, but odds are introducing Gradle for the sole purpose of using ml-gradle is going to add too much complexity to your project to be worth it. You should have already decided that you want to use Gradle as your project's build tool (or as Gradle calls it, your "enterprise automation tool"), and then ml-gradle will be a good fit for you. 
 
 Getting started with ml-gradle
 ---------------
