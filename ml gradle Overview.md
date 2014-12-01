@@ -9,13 +9,13 @@ This Wiki assumes a general understanding of the following topics.
 - Understands the MarkLogic Package API
 - Understands adding MarkLogic REST API Extensions
 
-ml-gradle
+What is ml-gradle?
 =========
-MarkLogic's integration with Gradle is provided via the ml-gradle plugin. This [gradle plugin ](http://www.gradle.org/plugins "") provides an automated way to make HTTP calls to the MarkLogic REST API services, particularly the [packaging API](http://docs.marklogic.com/REST/packaging ""). If you are unfamiliar with these set of MarkLogic REST interfaces, then refer to the MarkLogic documentation.
+ml-gradle is a [Gradle plugin](http://www.gradle.org/plugins "") that supports a number of tasks pertaining to deploying an application to MarkLogic and interacting with other features of MarkLogic via a Gradle build file. In general, ml-gradle tries to get as many things done as possible by making HTTP calls to the MarkLogic REST API services, particularly the [packaging API](http://docs.marklogic.com/REST/packaging ""). When a REST API endpoint doesn't exist, ml-gradle will use XCC. ml-gradle also provides support for using tools such as MarkLogic Content Pump from a Gradle build file. 
 
 Why use ml-gradle?
 =========
-ml-gradle is a good fit for you and/or your team if:
+ml-gradle is a good fit for you and your team if:
 
 1. You're using MarkLogic
 1. You're already using Gradle, or you're using Ant or Maven and are interested in shifting to Gradle (there are many comparisons of these tools on the Internet; I'll just say I recommend making this shift)
