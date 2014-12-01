@@ -6,8 +6,8 @@ Gradle is a standard build tool that is used for building and deploying primaril
 This Wiki assumes a general understanding of the following topics.
 
 - [General Understanding of Gradle](http://www.gradle.org/docs/current/userguide/tutorial_using_tasks.html "")
-- Understands the MarkLogic Package API
-- Understands adding MarkLogic REST API Extensions
+- Understands the MarkLogic Package REST API
+- Understands the MarkLogic Client REST API
 
 What is ml-gradle?
 =========
@@ -25,7 +25,15 @@ Really, from a high level, if you're using MarkLogic and Java, then ml-gradle is
 
 Getting started with ml-gradle
 ---------------
-The best way to get started is to clone this repository and examine the build.gradle file in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one. 
+The best way to get started is to clone this repository and examine the build.gradle file in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one.
+
+You can see a list of all tasks added by ml-gradle by running:
+
+    gradle tasks
+
+You can also see a list of the tasks with all their dependencies - this is helpful for knowing how tasks relate to one another:
+
+    gradle tasks --all 
 
 To deploy the sample-project application, just do the following (assuming you've cloned the repository already):
 
