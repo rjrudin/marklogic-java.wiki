@@ -31,3 +31,5 @@ To deploy the sample-project application, just do the following (assuming you've
 
 1. cd sample-project
 1. gradle mlDeploy
+
+This Wiki contains pages describing many of the features of ml-gradle as well. 
