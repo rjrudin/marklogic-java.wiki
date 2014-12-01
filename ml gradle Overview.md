@@ -25,7 +25,7 @@ Really, from a high level, if you're using MarkLogic and Java, then ml-gradle is
 
 Getting started with ml-gradle
 ---------------
-The best way to get started is to clone this repository and examine the build.gradle file in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one.
+The best way to get started is to clone this repository and [examine the build.gradle file](https://github.com/rjrudin/marklogic-java/blob/master/sample-project/build.gradle) in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one.
 
 You can see a list of all tasks added by ml-gradle by running:
 
