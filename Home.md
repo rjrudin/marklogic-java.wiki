@@ -1,4 +1,5 @@
-Start with these links for more information on each module:
+This Github repository contains three modules:
 
-1. [ml-gradle Overview](https://github.com/rjrudin/marklogic-java/wiki/ml-gradle-Overview)
-1. [ml-junit Overview](https://github.com/rjrudin/marklogic-java/wiki/ml-junit-Overview)
+1. ml-gradle - see [ml-gradle Overview](https://github.com/rjrudin/marklogic-java/wiki/ml-gradle-Overview) for more information. 
+1. ml-junit - see [ml-junit Overview](https://github.com/rjrudin/marklogic-java/wiki/ml-junit-Overview) for more information.
+1. ml-java - a collection of Java classes that both ml-gradle and ml-junit depend on for working with MarkLogic. 
