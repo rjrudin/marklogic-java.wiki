@@ -13,12 +13,21 @@ ml-gradle
 =========
 MarkLogic's integration with Gradle is provided via the ml-gradle plugin. This [gradle plugin ](http://www.gradle.org/plugins "") provides an automated way to make HTTP calls to the MarkLogic REST API services, particularly the [packaging API](http://docs.marklogic.com/REST/packaging ""). If you are unfamiliar with these set of MarkLogic REST interfaces, then refer to the MarkLogic documentation.
 
-Using ml-gradle
+Why use ml-gradle?
+=========
+ml-gradle is a good fit for you and/or your team if:
+
+1. You're using MarkLogic
+1. You're already using Gradle, or you're using Ant or Maven and are interested in shifting to Gradle (there are many comparisons of these tools on the Internet; I'll just say I recommend making this shift)
+1. You're a Java development team that can utilize a lot of the Java-focused features of Gradle
+
+Really, from a high level, if you're using MarkLogic and Java, then ml-gradle is probably a good fit for you. And if you're not using one of those, then ml-gradle is probably not a good fit for you - I recommend instead starting with the [Roxy deployer](https://github.com/marklogic/roxy) for managing how you configure MarkLogic and deploy applications to it. 
+
+Getting started with ml-gradle
 ---------------
-See the sample-project in this repository for an example of an up-to-date build.gradle file that utilizes ml-gradle.
+The best way to get started is to clone this repository and examine the build.gradle file in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one. 
 
-Applying the ml-gradle plugin, as is done in the sample-project, results in the following occuring:
+To deploy the sample-project application, just do the following (assuming you've cloned the repository already):
 
-1. Several tasks are registered in the Gradle project, each with "ml" as the prefix. You can run _gradle tasks_ to see a list of them. Each of these tasks has a page in this notebook to explain it further.
-1. A gradle object instance of ManageConfig is added to the Gradle project under the key "mlManageConfig". This can be modified via an ext block in your build.gradle file, or via the gradle.properties file. ManageConfig provides properties for connecting to a MarkLogic REST API along with some paths for finding package files. 
-1. A gradle object instance of AppConfig is added to the Gradle project under the key "mlAppConfig". This object provides properties for the host and ports of the servers that are created. This config can differ from what's provided in ManageConfig - for example, you may have one username/password for connecting to the Manage REST API, and then another userame/password for connecting to the Client REST API.
+1. cd sample-project
+1. gradle mlDeploy
