@@ -23,6 +23,14 @@ ml-gradle is a good fit for you and your team if:
 
 Essentially, if you're using MarkLogic and Java, then ml-gradle is probably a good fit for you. And if you're not using Java, then ml-gradle is most likely not a good fit for you - I recommend instead using the [Roxy deployer](https://github.com/marklogic/roxy) for managing how you configure MarkLogic and deploy applications to it. You can still use ml-gradle, but odds are introducing Gradle for the sole purpose of using ml-gradle is going to add too much complexity to your project to be worth it. You should have already decided that you want to use Gradle as your project's build tool (or as Gradle calls it, your "enterprise automation tool"), and then ml-gradle will be a good fit for you. 
 
+Here are some of the main features of ml-gradle:
+
+1. Can install database/server packages and load modules via the MarkLogic REST API (ml-gradle uses the REST API whenever possible, falling back to XCC when necessary)
+1. Can watch for new/modified modules and automatically load them for you, thus simplifying the code/build/test cycle
+1. Can easily run MarkLogic Content Pump and Corb without having to copy jars around and worry about a classpath
+1. Can perform most tasks related to CPF
+1. Can manage security resources such as users, roles, and amps
+
 Getting started with ml-gradle
 ---------------
 The best way to get started is to clone this repository and [examine the build.gradle file](https://github.com/rjrudin/marklogic-java/blob/master/sample-project/build.gradle) in the sample-project directory. This is intended to show all the different features of ml-gradle, with comments explaining each one. Most tasks have Wiki pages as well to provide further information, and of course there's always the source code, with [the MarkLogicPlugin](https://github.com/rjrudin/marklogic-java/blob/master/ml-gradle/src/main/groovy/com/marklogic/gradle/MarkLogicPlugin.groovy) being a good place to start, as it lists out all the registered tasks. 
