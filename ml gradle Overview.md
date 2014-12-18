@@ -46,9 +46,9 @@ You can also see a list of the tasks with all their dependencies - this is helpf
 
     gradle tasks --all 
 
-To deploy the sample-project application, just do the following (assuming you've cloned the repository already):
+To see ml-gradle in action, you can deploy the sample-project application by doing the following (assuming you've cloned the repository already):
 
 1. cd sample-project
 1. gradle mlDeploy
 
-This Wiki contains pages describing many of the features of ml-gradle as well. 
+Then watch the logging scroll by as a number of ml-gradle tasks are executed, resulting in new databases and app servers prefixed with "sample-project" as the name, all of which you can of course inspect via the MarkLogic Admin app. 
